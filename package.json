@@ -1,0 +1,22 @@
+{
+  "name": "finsarthi",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm --workspace @finsarthi/api run start:dev",
+    "dev:web": "npm --workspace @finsarthi/web run dev",
+    "build": "npm run build:api && npm run build:web",
+    "build:api": "npm --workspace @finsarthi/api run build",
+    "build:web": "npm --workspace @finsarthi/web run build",
+    "test": "npm --workspace @finsarthi/api test",
+    "seed": "npm --workspace @finsarthi/api run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
